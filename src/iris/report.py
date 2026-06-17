@@ -54,11 +54,11 @@ def _parse_lr_report(text):
 
 def build_report(data, lr_report_text, chart_path, scatter_path, lr_plot_path,
                  lr_scatter_path, input_file="", md5="", timestamp="",
-                 git_commit="", pipeline_counts=None):
+                 git_commit=""):
 
     test_acc, full_acc, cm_cols, cm_rows = _parse_lr_report(lr_report_text)
 
-    chart_uri = _encode_image(chart_path)
+    chart_uri  = _encode_image(chart_path)
     scatter_uri = _encode_image(scatter_path)
     lr_plot_uri = _encode_image(lr_plot_path)
     lr_scatter_uri = _encode_image(lr_scatter_path)
@@ -83,19 +83,6 @@ def build_report(data, lr_report_text, chart_path, scatter_path, lr_plot_path,
         f"    <tr><td>Run date/time</td><td>{timestamp}</td></tr>\n"
         f"    <tr><td>Git commit</td><td>{git_commit}</td></tr>"
     )
-
-    pipeline_html = ""
-    if pipeline_counts is not None:
-        pipeline_html = f"""
-  <h2>Pipeline Sample Counts</h2>
-  <table>
-    <tr><th>Stage</th><th>File</th><th>Samples</th></tr>
-    <tr><td>Starting samples</td><td>iris-all-samples.csv</td><td>{pipeline_counts["all_samples"]}</td></tr>
-    <tr><td>After ID mapping</td><td>iris-samples-id-mapped.csv</td><td>{pipeline_counts["after_id_mapping"]}</td></tr>
-    <tr><td>After QC join</td><td>iris-samples-id-mapped-qc-filtered.csv</td><td>{pipeline_counts["after_qc_join"]}</td></tr>
-    <tr><td>After QC PASS filter</td><td>(used in analysis)</td><td>{pipeline_counts["after_qc_pass"]}</td></tr>
-  </table>
-"""
 
     cm_header_html = "".join(f"<th>{c}</th>" for c in cm_cols)
     cm_body_html = ""
@@ -135,12 +122,8 @@ def build_report(data, lr_report_text, chart_path, scatter_path, lr_plot_path,
   <h1>Modified Iris Dataset Analysis</h1>
 
   <p>
-    This report presents an analysis of a synthetic dataset partially derived from Fisher's classic
-    Iris dataset. The original 150 samples had sample IDs added, and a set of simulated samples was
-    generated using per-class feature means with added noise. An ID mapping step assigned final
-    identifiers (FINAL_ID), followed by a QC filtering step that merged QC call information and
-    retained only samples with a PASS call. These steps reflect a typical scientific analysis
-    pipeline involving data harmonization and quality control before downstream analysis.
+    This report presents an analysis of an iris dataset loaded from a CSV file. Only samples with
+    a <code>QC_CALL</code> of <code>PASS</code> are retained for analysis.
   </p>
 
   <h2>Provenance</h2>
@@ -148,7 +131,7 @@ def build_report(data, lr_report_text, chart_path, scatter_path, lr_plot_path,
     <tr><th>Field</th><th>Value</th></tr>
     {prov_rows}
   </table>
-{pipeline_html}
+
   <h2>Analysis Dataset</h2>
   <p>
     The analysis used <strong>{total_samples}</strong> samples across
