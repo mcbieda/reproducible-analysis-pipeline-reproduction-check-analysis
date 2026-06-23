@@ -1,9 +1,10 @@
-# Iris Analysis Pipeline — Reproduction Check
+# Iris Analysis Pipeline — Reproduction Check  
 
-A companion repository to
-[reproducible-analysis-pipeline](https://github.com/mcbieda/reproducible-analysis-pipeline)
-that independently implements the iris analysis pipeline from its published specification and
-compares reproduced outputs against the original reference outputs.
+## OVERALL GOAL AND RESULTS
+This repository started with a spec document, CLAUDE.md (which had minimal instructions), and an input data file. Using these documents, this repo shows reproduction of the analysis found in [reproducible-analysis-pipeline](https://github.com/mcbieda/reproducible-analysis-pipeline). Notably, the code does differ in each of these repos in significant ways, but the end analysis results are the same.
+
+Overall, I am replicating a typical data analysis process such as I use in my professional work: there is a data analysis phase leading to a subset of relevant results and then validation of those results (note that there is always validation during the original process; this is about a deeper second QC stage). In "agentic engineering", these initial results would be suspect and need to be verified and validated. One way of doing this is to re-create the results from a simple description. That is the process here. 
+
 
 ---
 
