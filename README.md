@@ -104,8 +104,8 @@ Detailed validation documentation is in [docs/VALIDATION.md](docs/VALIDATION.md)
   as written.
 - This repository does not validate the scientific appropriateness of the methods, only that
   the implementation faithfully reproduces the specified outputs.
-- Reproducibility is contingent on consistent library versions (scikit-learn, matplotlib) and
-  Python version. No environment lockfile is currently included.
+- Reproducibility is contingent on consistent library versions. Pinned versions are specified
+  in `requirements.txt` (matplotlib 3.10.5, numpy 2.1.3, scikit-learn 1.8.0).
 
 ---
 
