@@ -87,3 +87,138 @@ make the calculation logic explicit.
 
 ```bash
 python scripts/run_analysis.py path/to/input.csv
+```
+
+The input CSV must contain the following columns:
+
+- `sepal_length`
+- `sepal_width`
+- `petal_length`
+- `petal_width`
+- `class`
+- `QC_CALL`
+
+Rows where `QC_CALL != PASS` are filtered out automatically.
+
+**Dependencies**:
+
+- `matplotlib`
+- `numpy`
+- `scikit-learn`
+
+Pinned versions are listed in `requirements.txt`.
+
+---
+
+## Outputs
+
+All outputs are written to `outputs/`.
+
+| File | Description |
+|---|---|
+| `iris_stats.txt` | Descriptive statistics |
+| `iris_means.png` | Grouped bar chart: mean ± SD by class |
+| `iris_scatter.png` | Scatter plot: petal length vs petal width |
+| `iris_logreg.txt` | Logistic regression report with accuracy and confusion matrix |
+| `iris_logreg.png` | Decision boundary plot for the test set |
+| `iris_scatterplot_withboundaries.png` | Decision boundary plot for the full dataset |
+| `iris_report.html` | Self-contained HTML report with embedded images and provenance metadata |
+
+---
+
+## Validation Results
+
+A point-by-point comparison of this repository's HTML report output against the original
+reference output is provided in:
+
+- [`docs/pipeline_reproduction_check.md`](docs/pipeline_reproduction_check.md)
+- [`docs/VALIDATION.md`](docs/VALIDATION.md)
+
+Summary of findings:
+
+- **All analytical values match exactly**
+  - descriptive statistics across all class × variable combinations
+  - model accuracy
+  - confusion matrix
+  - train/test split sizes
+  - input file MD5 hash
+
+- **Expected differences are limited to run-specific metadata**
+  - run timestamp
+  - git commit hash
+
+
+---
+
+## Scope and Limitations
+
+This is a **specification-driven reproduction check**, not a fully independent statistical
+design review.
+
+The analytical methods are reproduced as specified by the original pipeline, including:
+
+- the summary statistics
+- the logistic regression formulation
+- the train/test split strategy
+- the output structure
+
+This repository validates that the implementation faithfully reproduces the specified outputs.
+It does not evaluate whether the statistical methods are scientifically optimal for a particular
+real-world research question.
+
+Reproducibility is contingent on consistent library versions. Pinned versions are specified in
+`requirements.txt`.
+
+---
+
+## Repository Structure
+
+```text
+scripts/
+  run_analysis.py                         # Entry point; orchestrates the pipeline
+
+src/iris/
+  data.py                                 # CSV loading and QC filtering
+  stats.py                                # Hand-rolled descriptive statistics
+  charts.py                               # Bar chart and scatter plot generation
+  model.py                                # Logistic regression and decision boundary plots
+  report.py                               # Self-contained HTML report generation
+
+docs/
+  spec-iris-analysis-pipeline.md          # Authoritative pipeline specification
+  README-methods.md                       # Statistical methods background
+  pipeline_reproduction_check.md          # Output comparison against reference
+  VALIDATION.md                           # Detailed validation summary
+
+data_derived/
+  iris-samples-id-mapped-qc-filtered.csv  # QC-filtered input from original pipeline
+
+outputs/
+  iris_stats.txt
+  iris_means.png
+  iris_scatter.png
+  iris_logreg.txt
+  iris_logreg.png
+  iris_scatterplot_withboundaries.png
+  iris_report.html
+```
+
+---
+
+## Why This Matters
+
+For AI-assisted and agentic coding workflows, generating code is not enough. Analytical outputs
+need to be checked against expected results, especially when the code is produced through a
+specification-driven process.
+
+This repository demonstrates one practical validation pattern:
+
+1. define the expected analysis in a specification
+2. generate or implement an independent version of the analysis
+3. compare the resulting outputs against a reference implementation
+4. document exact matches and expected differences
+
+The key result here is that the same analytical outputs were reproduced from a different
+implementation, providing evidence that the analysis specification is sufficiently precise and
+that the reproduced pipeline is faithful to the original analytical intent.
+
