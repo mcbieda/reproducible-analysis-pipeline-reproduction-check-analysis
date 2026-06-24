@@ -1,9 +1,9 @@
 Logistic Regression — petal length + petal width
 ================================================
-Train size: 111
+Train size: 108
 Test size:  28
 Accuracy (test set):        0.9643
-Accuracy (full dataset):    0.9784
+Accuracy (full dataset):    0.9706
 
 Confusion matrix:
                   setosa  versicolor   virginica
