@@ -1,25 +1,23 @@
-# Iris Analysis Pipeline — Reproduction Check
+# Modified Iris Analysis Pipeline — Reproduction Check
 
 ## Overall Goal and Results
 
-**Can an independently generated analysis pipeline reproduce the same results as the original?**
+**Can an independently coded analysis pipeline reproduce the same results as the original?**
 
 This repository is a reproduction check for
 [`reproducible-analysis-pipeline`](https://github.com/mcbieda/reproducible-analysis-pipeline).
-It reimplements the final iris analysis stage from the same specification and the same
-QC-filtered input data, rather than copying the original code.
+It reimplements/recodes the final iris analysis stage from a specification file generated from the analysis and uses the same data, rather than copying the original code. In my professional experience, this maps pretty closely (but at a smaller scale) to the process used in professional exploratory data analysis work.
 
 **What is being tested?**
 
-The goal is to test whether a specification-driven, AI-assisted reimplementation can reproduce
+The goal is to test whether a specification-driven, AI-driven reimplementation can reproduce
 the same analytical outputs as the reference implementation. This mirrors a common professional
 data-analysis workflow: an initial analysis produces results, and a second QC/reproduction pass
 checks whether those results can be independently regenerated.
 
 **What changed between repositories?**
 
-The implementation code differs substantially from the original repository. The input data,
-analysis specification, and expected analytical outputs are held constant.
+The implementation code differs substantially from the original repository. The final analysis spec was developed after the analysis results were complete. This maps to a frequent pattern in my professional work: we plan analyses, but we only use a subset of those analyses/results in the end. Our validation efforts are aimed at the final set of chosen analyses, not every analysis that was performed. (Note that this pattern fits EDA (exploratory data analysis) well).
 
 **What was the result?**
 
